@@ -4,3 +4,8 @@ test-results/
 playwright-report/
 *.log
 *.onnx
+artifacts/model/
+artifacts/test-results/
+artifacts/playwright-report/
+artifacts/*stall*.json
+artifacts/check-*.mjs

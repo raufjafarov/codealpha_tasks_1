@@ -1,12 +1,12 @@
-Completed my CodeAlpha AI Internship Task 1: a browser-based Language Translation Tool, presented as Parallel Pages.
+I built Parallel Pages for CodeAlpha AI Internship Task 1: an experimental browser-based language translation tool.
 
-The project explores on-device neural translation alongside a keyless translation API, with readable source/target text, language controls and practical text tools. The repository documents the features that passed testing, setup instructions and the limits of browser models, public API quotas and device-provided voices.
+It combines a keyless translation API with an on-device neural provider, language selection, copy/export, speech controls, English word exploration and extractive summaries. The repository documents verified behavior and the limits of large model downloads, browser support, public API quotas and translation quality.
 
-Repository: REPLACE_WITH_VERIFIED_REPOSITORY_URL
-Live demo: REPLACE_WITH_VERIFIED_PAGES_URL
+Repository: https://github.com/raufjafarov/CodeAlpha_LanguageTranslator
+Live demo: https://raufjafarov.github.io/CodeAlpha_LanguageTranslator/
 
 Thank you @CodeAlpha for the learning opportunity.
 
 #CodeAlpha #ArtificialIntelligence #WebDevelopment #Translation #Internship
 
-Author checklist before posting: replace both URLs, attach the real demo video, match feature claims to TEST_REPORT.md, and tag CodeAlpha's actual LinkedIn page in the composer. This file is a draft and has not been posted.
+Draft only: attach the real API demo recording, review TEST_REPORT.md limitations, and tag CodeAlpha's actual LinkedIn page in the composer. No post or form submission has been made.

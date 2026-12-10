@@ -17,7 +17,7 @@ npm run dev
 
 The application is organized around a semantic two-editor interface and provider adapters. A dedicated worker handles on-device neural inference and text processing; browser-provided AI uses asynchronous window APIs where available. Translation progress and the engine used are shown to the user. Model files are downloaded from their upstream host rather than committed to the repository.
 
-The planned neural provider is [Transformers.js](https://huggingface.co/docs/transformers.js/) with [Xenova/nllb-200-distilled-600M](https://huggingface.co/Xenova/nllb-200-distilled-600M), with WebGPU attempted where compatible and WASM fallback. Browser Translator is an optional enhancement. [MyMemory](https://mymemory.translated.net/doc/spec.php) is the keyless external translation API used for eligible short text; online fallback sends the submitted text to that service. It is quota-limited and is never a substitute for unlimited document translation.
+The neural provider is [Transformers.js](https://huggingface.co/docs/transformers.js/) with [Xenova/nllb-200-distilled-600M](https://huggingface.co/Xenova/nllb-200-distilled-600M), with WebGPU attempted where compatible and WASM fallback. Browser Translator is an optional enhancement. [MyMemory](https://mymemory.translated.net/doc/spec.php) is the keyless external translation API used for eligible short text; online fallback sends the submitted text to that service. It is quota-limited and is never a substitute for unlimited document translation.
 
 Word definitions use the English [Free Dictionary API](https://dictionaryapi.dev/); empty entries, missing examples or synonyms, and unsupported languages are normal outcomes. Speech uses voices supplied by the browser/operating system, so language and offline voice coverage vary. Extractive summaries select existing sentences rather than inventing new text. No tone control is claimed.
 
@@ -38,4 +38,16 @@ Screenshots and recordings are generated from a working application during verif
 
 ## Third-party acknowledgements
 
-NLLB model: Meta/Xenova, CC-BY-NC-4.0. Transformers.js, browser AI APIs and API services retain their own licenses/terms. Font choices are Newsreader and Manrope from the Google Fonts OFL collection; exact font license files must accompany any self-hosted font assets. No model weights are included in this repository.
+NLLB model: Meta/Xenova, CC-BY-NC-4.0. Transformers.js, browser AI APIs and API services retain their own licenses/terms. Font choices are Newsreader and Manrope from the Google Fonts OFL collection; font license files accompany the self-hosted assets in public/. No model weights are included in this repository.
+
+## Published app and evidence
+
+[Live translator](https://raufjafarov.github.io/CodeAlpha_LanguageTranslator/) · [Source repository](https://github.com/raufjafarov/CodeAlpha_LanguageTranslator)
+
+![Desktop workbench](artifacts/desktop.png)
+
+![Mobile workbench](artifacts/mobile.png)
+
+Implemented extras include TXT/MD/SRT import (Markdown handled as plain text), copy, TXT download, IndexedDB history and job checkpoints, keyboard shortcuts, light/dark themes, and paginated chunk correspondence. The summary fallback uses sparse word-frequency sentence ranking, not a full TextRank graph. Context overlap is disabled to avoid unverified output deduplication. Dictionary coverage is English only.
+
+Run `npm test` for browser checks, `npm run record:demo` for the recording scenario, and `npm run audit:a11y` for Lighthouse with the preview server running. Install Chromium first with `npx playwright install chromium`. Tests distinguish fixture behavior from real provider checks; the long-input editing test alone does not prove a 20,000-word translation.
