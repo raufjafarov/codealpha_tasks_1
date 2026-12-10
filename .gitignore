@@ -11,3 +11,24 @@ artifacts/*stall*.json
 artifacts/check-*.mjs
 artifacts/engine-short-wasm-pass.json
 artifacts/model-special-tokens.json
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+service_account*.json
+*-service-account.json
+
+# Python environments and generated files
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store

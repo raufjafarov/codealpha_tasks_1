@@ -11,7 +11,7 @@
 - Repo: https://github.com/raufjafarov/CodeAlpha_LanguageTranslator
 - Live: https://raufjafarov.github.io/CodeAlpha_LanguageTranslator/
 - Model: 261c31d1a5732c67cdd16d80e8d6088507c7ccea; sentence-intl-v2 checkpoints.
-- Audit: zero vulnerabilities; model weights/traces/caches excluded from publication.
+- Security hardening PASS: env/credentials/keys/Python junk ignored; example env templates remain trackable; 38 local user paths sanitized in ignored Playwright JSON (valid JSON, zero remaining); diff check passed; uncommitted, not pushed.
 - Known limits: no context overlap, no universal voices/dictionaries, PDF unavailable, model Cache.put warnings.
 - Pages fix run48594895997: first attempt failed with missing uploaded artifact; rerun succeeded; no workflow changes.
 - Live verification: index-DhetR43X.js; Auto/live defaults; uncertain train→tren via real API with model host blocked; artifacts/bug-live-pages.json/png.
