@@ -107,3 +107,9 @@ After each step update STATE.md and give a 3–5-line update; parallelize indepe
 - GitHub permissions/Pages enablement and actual PDF compliance are not yet verified; no publication or application code is authorized in Phase 1.
 
 Font sources: [Newsreader](https://github.com/google/fonts/tree/main/ofl/newsreader), [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope). Both are listed under the Google Fonts OFL collection; retain exact license files when self-hosting.
+
+## Implementation verification notes — 2026-12-10
+- Actual browser API/CORS probes passed for MyMemory and dictionaryapi.dev, including MyMemory from deployed Pages origin. Initial sandbox DNS failures were environmental.
+- The implemented neural segmentation uses small sentence inputs and bounded tokens after a large paragraph inference stalled. No context overlap is claimed. Exact repeated source segments use a bounded per-job cache.
+- Real WASM q8 short and20,020-word repeated-fixture inference passed using locally streamed pinned model files; browser CDN streams stalled. Benchmark timing is not unique-document throughput.
+- TEST_REPORT.md separates executed checks, fixture-only checks and unverified acceptance gates; omitted multilingual dictionaries/overlap and hardware-specific paths remain explicit limits.

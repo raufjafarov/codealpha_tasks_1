@@ -1,0 +1,38 @@
+{
+  "words": 20020,
+  "paragraphs": 182,
+  "start": "2026-12-10T15:52:09.555Z",
+  "status": "pass",
+  "end": "2026-12-10T15:52:21.142Z",
+  "finished": "2026-12-10T15:52:22.682Z",
+  "model": "Xenova/nllb-200-distilled-600M",
+  "revision": "261c31d1a5732c67cdd16d80e8d6088507c7ccea",
+  "backend": "wasm q8",
+  "browser": "159.0.8154.6",
+  "os": "win32 10.0.26300 x64",
+  "cpu": "13th Gen Intel(R) Core(TM) i9-13980HX",
+  "transport": "Pinned model files streamed from artifacts/model via local Vite; real inference, remote browser download not tested.",
+  "inferred": 2,
+  "reused": 1818,
+  "segments": 2182,
+  "elapsedSeconds": 11.587,
+  "outputWords": 21840,
+  "outputParagraphs": 182,
+  "memory": {
+    "sample": {
+      "usedJSHeapSize": 24500000,
+      "totalJSHeapSize": 29400000,
+      "jsHeapSizeLimit": 3760000000
+    },
+    "method": "Chromium performance.memory after run; JS heap only, not total WASM/GPU memory or a peak."
+  },
+  "limitation": "Repeated fixture with bounded exact-segment memoization; not representative unique-document throughput.",
+  "errors": [],
+  "resumeExactMatch": true,
+  "segmentationVersion": "sentence-intl-v2",
+  "integrity": {
+    "uniqueSegmentIds": true,
+    "sourceWordCount": 20020,
+    "paragraphsPreserved": true
+  }
+}

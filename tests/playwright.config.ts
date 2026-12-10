@@ -15,7 +15,7 @@ export default defineConfig({
   },
   webServer: {
     cwd: process.cwd(),
-    command: 'npx.cmd vite preview --host 127.0.0.1 --port 4173',
+    command: (process.platform === 'win32' ? 'npx.cmd' : 'npx') + ' vite preview --host 127.0.0.1 --port 4173',
     url: 'http://127.0.0.1:4173/CodeAlpha_LanguageTranslator/',
     reuseExistingServer: true,
     timeout: 30_000,

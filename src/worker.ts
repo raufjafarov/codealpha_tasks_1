@@ -1,7 +1,8 @@
 /// <reference lib="webworker" />
 import {pipeline, env} from '@huggingface/transformers';
 import {francAll} from 'franc-all';
-import {codes, MODEL, MODEL_REVISION} from './languages';
+import {codes, languages, MODEL, MODEL_REVISION} from './languages';
+export const SEGMENTATION_VERSION='sentence-intl-v2';
 const scope = self as unknown as DedicatedWorkerGlobalScope;
 env.backends.onnx.wasm!.numThreads = 1;
 let translator: any;
@@ -13,21 +14,40 @@ export function structuralParts(text:string): string[] {
   return text.split(/(\r?\n|^\d+\s*$|^\d{2}:\d{2}:\d{2}[,.]\d{3}\s*-->[^\r\n]*$)/m).filter(Boolean);
 }
 function immutable(s:string) { return /^\s*$/.test(s) || /^\d+\s*$/.test(s) || /^\d{2}:\d{2}:\d{2}[,.]\d{3}\s*-->/.test(s); }
-async function load(id:string) {
+export function sentences(text:string,locale='en'):string[]{
+  if(!('Segmenter' in Intl))return [text]; // Token-bound fallback preserves decimals/abbreviations verbatim.
+  const pieces=Array.from(new Intl.Segmenter(locale,{granularity:'sentence'}).segment(text),s=>s.segment);
+  const result:string[]=[];
+  for(const piece of pieces){
+    const last=result.at(-1)||'';
+    if(/(?:\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc)|\b[A-Z])\.\s*$/u.test(last))result[result.length-1]+=piece;
+    else result.push(piece);
+  }
+  return result;
+}
+async function load(id:string,forceWasm=false) {
   if(translator) return translator;
   const progress_callback = (p:any) => send(id,'load',{status:p.status,file:p.file,progress:p.progress,loaded:p.loaded,total:p.total});
   const failures:string[]=[];
-  for(const device of ['webgpu','wasm'] as const) {
+  // Transformers.js caches its first ONNX session promise, including rejection.
+  // Probe an adapter before creating any session so unavailable GPU cannot poison WASM.
+  let gpuAvailable=false;
+  try { const gpu=(navigator as any).gpu; gpuAvailable=!forceWasm&&!!(gpu&&await gpu.requestAdapter()); } catch { /* WASM remains available */ }
+  if(!gpuAvailable)send(id,'load',{status:'fallback',message:'No WebGPU adapter; using WASM.'});
+  for(const device of (gpuAvailable ? ['webgpu','wasm'] : ['wasm']) as ('webgpu'|'wasm')[]) {
     try {
       translator = await pipeline('translation',MODEL,{device,dtype:'q8',revision:MODEL_REVISION,progress_callback});
       engine=`NLLB-200 · ${device} q8`; return translator;
-    } catch(e) { failures.push(`${device}: ${String(e)}`); send(id,'load',{status:'fallback',message:failures.at(-1)}); }
+    } catch(e) {
+      failures.push(`${device}: ${String(e)}`); send(id,'load',{status:'fallback',message:failures.at(-1)});
+      if(device==='webgpu')throw new Error('RESTART_WASM: '+failures.join('\n'));
+    }
   }
   throw new Error(failures.join('\n'));
 }
 async function bounded(text:string, tokenizer:any): Promise<string[]> {
   // Never silently truncate. Split recursively by Unicode codepoints when needed.
-  if(tokenizer(text).input_ids.size <= 448) return [text];
+  if(tokenizer(text).input_ids.size <= 96) return [text];
   const chars=Array.from(text); let midpoint=Math.floor(chars.length/2);
   const left=chars.slice(0,midpoint).join(''); const boundary=Math.max(left.lastIndexOf('. '),left.lastIndexOf(' '));
   if(boundary>left.length/2) midpoint=Array.from(left.slice(0,boundary+1)).length;
@@ -54,22 +74,27 @@ scope.onmessage=async ({data:m})=>{
     }
     if(m.type!=='translate')throw new Error('Unknown worker action');
     if(!codes.includes(m.source)||!codes.includes(m.target))throw new Error('Unsupported model language code');
-    const pipe=await load(m.id); const parts:string[]=[];
-    for(const p of structuralParts(m.text)) parts.push(...(immutable(p)?[p]:await bounded(p,pipe.tokenizer)));
-    const result:string[]=[];
+    const pipe=await load(m.id,m.device==='wasm'); const parts:string[]=[];
+    for(const p of structuralParts(m.text)) {
+      if(immutable(p)){parts.push(p);continue;}
+      for(const sentence of sentences(p,languages.find(l=>l.code===m.source)?.tag))parts.push(...await bounded(sentence,pipe.tokenizer));
+    }
+    const result:string[]=[]; const memo=new Map<string,string>();let inferred=0,reused=0;
     for(let i=0;i<parts.length;i++) {
       let text=m.completed?.[i];
       if(text===undefined){
         if(immutable(parts[i])||m.source===m.target)text=parts[i];
+        else if(memo.has(parts[i])){text=memo.get(parts[i]);reused++;}
         else {
           const leading=parts[i].match(/^\s*/)?.[0]||''; const trailing=parts[i].match(/\s*$/)?.[0]||'';
           const output=await pipe(parts[i].trim(),{src_lang:m.source,tgt_lang:m.target,max_new_tokens:512});
           text=leading+output[0].translation_text.trim()+trailing;
+          inferred++;if(memo.size>=256)memo.delete(memo.keys().next().value!);memo.set(parts[i],text);
           // Token-bound chunks without whitespace (e.g. CJK) keep their original join.
         }
       }
       result.push(text);send(m.id,'segment',{index:i,source:parts[i],text,total:parts.length,engine});
     }
-    send(m.id,'done',{text:result.join(''),engine,total:parts.length});
-  }catch(e){send(m.id,'error',{message:e instanceof Error?e.message:String(e)});}
+    send(m.id,'done',{text:result.join(''),engine,total:parts.length,inferred,reused,segmentationVersion:SEGMENTATION_VERSION});
+  }catch(e){const message=e instanceof Error?e.message:String(e);send(m.id,message.startsWith('RESTART_WASM:')?'retry-wasm':'error',{message});}
 };

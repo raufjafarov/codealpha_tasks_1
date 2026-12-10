@@ -30,11 +30,25 @@ test('long input remains editable without truncation', async ({ page }) => {
   expect((await source.inputValue()).length).toBe(text.length + 1);
 });
 
-test('demo records the real app shell', async ({ page }) => {
+test('demo records real API translation and tools', async ({ page },testInfo) => {
+  await page.addInitScript(()=>Object.defineProperty(globalThis,'Summarizer',{value:undefined,configurable:true}));
   await page.goto('./');
   await page.getByLabel('Source text', { exact: true }).fill('Language brings people together. A careful translation preserves meaning.');
+  await page.locator('#engine').selectOption('api');
+  await page.getByRole('button',{name:'Translate',exact:true}).click();
+  await expect(page.getByRole('status')).toContainText('MyMemory');
+  await expect(page.locator('#output')).not.toHaveValue('');
+  await page.getByRole('button',{name:'Summarize',exact:true}).click();
+  await expect(page.locator('#summary')).toContainText('Extractive summary:');
+  await page.locator('#input').evaluate((el:HTMLTextAreaElement)=>{el.focus();el.setSelectionRange(0,8);el.dispatchEvent(new Event('select'));});
+  await page.getByRole('button',{name:'Explore selected word',exact:true}).click();
+  await expect(page.locator('#definition')).not.toContainText('Loading');
+  await page.screenshot({path:'artifacts/dictionary.png',fullPage:true});
+  await page.getByRole('button',{name:'Close dictionary',exact:true}).click();
   await page.screenshot({ path: 'artifacts/demo-start.png', fullPage: true });
-  // This shell recording is not evidence of a successful live translation.
+  const video=page.video();
+  await page.close();
+  await video?.saveAs('artifacts/demo.webm');
 });
 
 test('API result, copy, download, swap and history', async ({ page, context }) => {
@@ -131,5 +145,64 @@ test('theme, search, speech missing voice and cancel shortcut',async({page})=>{
   await expect(page.getByRole('status')).toContainText('Cancelled');
   await page.waitForTimeout(1800);
   await expect(page.getByLabel('Translation',{exact:true})).toHaveValue('');
+});
+
+test('live Pages smoke',async({page})=>{
+  await page.goto('https://raufjafarov.github.io/CodeAlpha_LanguageTranslator/');
+  await expect(page.getByLabel('Source text',{exact:true})).toBeVisible();
+  await page.locator('#engine').selectOption('api');
+  await page.getByLabel('Source text',{exact:true}).fill('Hello world.');
+  await page.getByRole('button',{name:'Translate',exact:true}).click();
+  await expect(page.getByRole('status')).toContainText('MyMemory');
+  await expect(page.getByLabel('Translation',{exact:true})).not.toHaveValue('');
+  await page.screenshot({path:'artifacts/live-pages.png',fullPage:true});
+});
+
+test('warm offline shell and extractive summary',async({page,context})=>{
+  await page.addInitScript(()=>Object.defineProperty(globalThis,'Summarizer',{value:undefined,configurable:true}));
+  await page.goto('./');
+  await page.evaluate(()=>navigator.serviceWorker.ready);
+  await page.reload();
+  await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
+  const text='Language connects communities. Clear writing helps readers. Every sentence deserves care.';
+  await page.locator('#input').fill(text);
+  await page.getByRole('button',{name:'Summarize',exact:true}).click();
+  await expect(page.locator('#summary')).toContainText('Extractive summary:');
+  // The summary worker is now warm; this deliberately does not cache NLLB model weights.
+  await page.waitForTimeout(1000);
+  const cached=await page.evaluate(async()=>{const cache=await caches.open('parallel-pages-v1');return (await cache.keys()).map(r=>r.url);});
+  expect(cached.some(u=>/assets\/index-.*\.js/.test(u))).toBe(true);
+  expect(cached.some(u=>/assets\/worker-.*\.js/.test(u))).toBe(true);
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.getByLabel('Source text',{exact:true})).toBeVisible();
+  await page.locator('#input').fill(text);
+  await page.getByRole('button',{name:'Summarize',exact:true}).click();
+  await expect(page.locator('#summary')).toContainText('Extractive summary:');
+  await page.screenshot({path:'artifacts/offline.png',fullPage:true});
+});
+
+test('resume passes matching checkpoint to worker fixture',async({page})=>{
+  await page.addInitScript(()=>{
+    class WorkerFixture extends EventTarget{
+      onmessage:((e:{data:any})=>void)|null=null;
+      terminate(){}
+      postMessage(data:any){
+        (globalThis as any).__resumeMessage=data;
+        setTimeout(()=>this.onmessage?.({data:{id:data.id,type:'done',engine:'Worker fixture',text:Object.values(data.completed||{}).join('')+'rest'}}),0);
+      }
+    }
+    Object.defineProperty(globalThis,'Worker',{value:WorkerFixture});
+  });
+  await page.goto('./');
+  await page.locator('#input').fill('Hello world.');
+  await page.evaluate(async()=>{
+    const db=await new Promise<IDBDatabase>((resolve,reject)=>{const r=indexedDB.open('parallel-pages',1);r.onupgradeneeded=()=>r.result.createObjectStore('records');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
+    await new Promise<void>((resolve,reject)=>{const tx=db.transaction('records','readwrite');tx.objectStore('records').put({key:JSON.stringify(['Hello world.','eng_Latn','spa_Latn','nllb-q8-261c31d-sentence-intl-v2']),completed:{0:'saved '}},'checkpoint');tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);});
+    db.close();
+  });
+  await page.getByRole('button',{name:'Resume',exact:true}).click();
+  await expect(page.locator('#output')).toHaveValue('saved rest');
+  expect(await page.evaluate(()=>(globalThis as any).__resumeMessage.completed)).toEqual({0:'saved '});
 });
 

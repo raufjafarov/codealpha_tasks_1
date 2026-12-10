@@ -1,0 +1,10 @@
+{
+  "pass": true,
+  "text": "Dr. Smith paid 12.50 dollars. Next sentence!",
+  "chunks": [
+    "Dr. Smith paid 12.50 dollars. ",
+    "Next sentence!"
+  ],
+  "source": "Intl.Segmenter verified via MDN 2026-12-10",
+  "version": "sentence-intl-v2"
+}
