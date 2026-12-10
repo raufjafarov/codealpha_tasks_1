@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-10 Asia/Baku",
+  "url": "https://raufjafarov.github.io/CodeAlpha_LanguageTranslator/?bugfix=edb6703",
+  "modelHost": "intentionally blocked; no translation response fixtures",
+  "status": "MyMemory · online translation",
+  "detected": "Detected: English (Latn) (uncertain)",
+  "output": "tren",
+  "scripts": [
+    "/CodeAlpha_LanguageTranslator/assets/index-DhetR43X.js"
+  ],
+  "logs": [
+    "requestfailed: https://huggingface.co/Xenova/nllb-200-distilled-600M/resolve/261c31d1a5732c67cdd16d80e8d6088507c7ccea/tokenizer.json net::ERR_FAILED",
+    "requestfailed: https://huggingface.co/Xenova/nllb-200-distilled-600M/resolve/261c31d1a5732c67cdd16d80e8d6088507c7ccea/tokenizer_config.json net::ERR_FAILED",
+    "requestfailed: https://huggingface.co/Xenova/nllb-200-distilled-600M/resolve/261c31d1a5732c67cdd16d80e8d6088507c7ccea/config.json net::ERR_FAILED"
+  ]
+}

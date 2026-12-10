@@ -1,5 +1,5 @@
 # Current state
-- Date: 2026-12-10 Asia/Baku; translation bug fix verified, awaiting authorized commit/push.
+- Date: 2026-12-10 Asia/Baku; translation bug fix edb6703 pushed and deployed; follow-up evidence recorded.
 - Prior S1–S9: shell/tools/a11y passed; full neural cache, native speech/summary remain uncertified.
 - S8 PASS/LIMITED: imports/export/copy/history/swap/shortcuts/cancel; offline shell/summary and resume fixture pass.
 - S8 limits: full neural offline reload/end-to-end resume/alignment fidelity not certified.
@@ -13,8 +13,8 @@
 - Model: 261c31d1a5732c67cdd16d80e8d6088507c7ccea; sentence-intl-v2 checkpoints.
 - Audit: zero vulnerabilities; model weights/traces/caches excluded from publication.
 - Known limits: no context overlap, no universal voices/dictionaries, PDF unavailable, model Cache.put warnings.
-- Publication: broad stage rejected; reviewed allowlist accepted; valid network-enabled GitHub auth, Pages enabled.
-- Live verification: HTML, latest v2 app bundle and service worker HTTP200.
+- Pages fix run48594895997: first attempt failed with missing uploaded artifact; rerun succeeded; no workflow changes.
+- Live verification: index-DhetR43X.js; Auto/live defaults; uncertain train→tren via real API with model host blocked; artifacts/bug-live-pages.json/png.
 - ROOT CAUSE 1 (HTTP Playwright): train emits `detected code:null uncertain:true`, then `Detection uncertain. Choose the source language.`; output empty; no download/API request (artifacts/bug-reproduction.json).
 - ROOT CAUSE 2: all three typing probes stay `Ready. Select a source language or use automatic detection.`; input.oninput only updates count; no live scheduling exists.
 - ROOT CAUSE 3: local sentence/2,000-word jobs enter load; logs `No WebGPU adapter; using WASM.` and ONNX progress; local mode never invokes fallback, Auto waits for failure/90s stall.
@@ -22,4 +22,4 @@
 - Ruled out for symptom: HTTP base/worker path works (worker emits detected/load); model/CORS starts and reports bytes; cache completion and full model inference not certified here.
 - Reproduction checks: short word, 8-word sentence, exactly 2,000 words; no page/worker errors reported; initial sandbox HTTP/browser-path failures resolved using installed browser + network-enabled local preview.
 - FIX IMPLEMENTED: nonblocking Auto/advisory detection, 600ms live preview, aborts, visible retry, model MB/%/cancel, chunked online fallback, provider-specific resume and 10-code mapping checks; no dependencies added.
-- Verification: 28/28 PASS (43.0s), typecheck/build PASS; real word/sentence/2,000-word API success. en-Latn|tr-Latn AND en|tr HTTP200 rule out pair rejection. TEST_REPORT.md#bug-fix; next commit/push and remote verification.
+- Verification: 28/28 PASS (43.0s), typecheck/build PASS; real word/sentence/2,000-word API success. en-Latn|tr-Latn AND en|tr HTTP200 rule out pair rejection. TEST_REPORT.md#bug-fix; next none; quota/full neural cache limits remain.

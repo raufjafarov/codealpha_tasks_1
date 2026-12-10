@@ -132,3 +132,7 @@ Final run: **28/28 passed in 43.0 seconds**, zero skipped/flaky/failed. [Machine
 | Unicode / SRT | Multibyte text and emoji remain whole; paragraphs, cue numbers and timestamps unchanged in an identity-response fixture. |
 
 No mock results are used in the real API screenshots or the demo recording. Full cold browser model download/offline neural cache, hardware WebGPU and native browser AI quality remain uncertified in this fix. MyMemory quota, network access and provider-pair support still apply; a repeated 2,000-word fixture is not a unique-document throughput guarantee.
+
+### Commit, push and live verification
+
+Fix [edb6703](https://github.com/raufjafarov/CodeAlpha_LanguageTranslator/commit/edb6703) pushed to `origin/main`; remote SHA verified. [Pages run 48594895997](https://github.com/raufjafarov/CodeAlpha_LanguageTranslator/actions/runs/48594895997) initially failed at deploy-pages with `No artifacts named "github-pages" were found`; its recommended rerun succeeded without workflow changes. The deployed `index-DhetR43X.js` exposes checked Live translate and default Auto. Playwright on the public HTTPS site, with the model host deliberately blocked and no translation response fixtures, produced `train` → `tren`, provider `MyMemory · online translation`, `Detected: English (Latn) (uncertain)`. [Live evidence](artifacts/bug-live-pages.json) · [Live screenshot](artifacts/bug-live-pages.png). This follow-up evidence commit changes no application code.
