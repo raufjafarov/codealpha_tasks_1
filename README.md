@@ -1,59 +1,165 @@
-# Parallel Pages · CodeAlpha Language Translator
+# Parallel Pages · Language Translator
 
-A static translation workbench for CodeAlpha AI Internship Task 1. It runs in the browser without an account, backend or API key. This is an experimental, noncommercial project: translation quality and supported hardware vary.
+### Across languages. Alongside your meaning.
 
-## Run locally
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8.4-646CFF?logo=vite&logoColor=white)
+![Browser AI](https://img.shields.io/badge/AI-NLLB--200-245D4B)
+![Static application](https://img.shields.io/badge/Architecture-Browser%20only-202A27)
+![CodeAlpha](https://img.shields.io/badge/CodeAlpha-Task%201-E9D59B)
 
-Use a Node version supported by the pinned Vite release, then run:
+**Part of the CodeAlpha AI Internship (Task 1) by Rauf Jafarov**
 
-```sh
-npm ci
-npm run dev
+[Explore the source](https://github.com/raufjafarov/codealpha_tasks_1) · [Verification report](TEST_REPORT.md#bug-fix) · [Demo recording](artifacts/demo.webm)
+
+![Parallel Pages translation workbench](artifacts/bug-live-pages.png)
+
+## Overview
+
+Parallel Pages is a browser-based translation workbench with a two-page editor: your source on one side, its translation on the other. It combines on-device neural translation with optional browser AI and a keyless online fallback, showing which provider produced the result.
+
+The application is static: no backend, account, API key, or required provider configuration. Its paper-inspired interface includes light and dark themes, keyboard controls, progress feedback, and tools for reading and exploring text.
+
+## Key features
+
+- 🌍 **Searchable language selection** — NLLB language codes, English/native labels, script variants, and advisory automatic detection with visible uncertainty.
+- ⚡ **Live translation** — enabled by default, with a 600 ms debounce and cancellation of replaced requests. Long inputs get an explicit first-paragraph preview; Translate processes the full text.
+- 🧠 **Flexible engines** — Auto uses a ready NLLB model, then an available browser Translator pack, then MyMemory while the local model loads independently. Manual engine selection is also available.
+- 📥 **Visible model loading** — reported download/cache MB and percentages, separate download cancellation, and a Retry model action.
+- ⏯️ **Cancel and resume** — provider-specific completed chunks and translation history stored in IndexedDB when browser storage is available.
+- 📄 **Text and file workflows** — write, paste, open, or drop TXT, MD, and SRT files; copy results or download a TXT file. Markdown is treated as plain text; structural chunking preserves subtitle timestamps and paragraph separators.
+- 🔊 **Read aloud** — source and translation speech, adjustable speed, and stop controls using available browser/system voices.
+- 📚 **Word exploration** — English definitions, examples, synonyms, selection-based replacement, and undo through the Free Dictionary API.
+- ✂️ **Summaries and segment review** — extractive summaries with three length choices, optional browser summarization, target-summary translation, and paginated source/translation chunk correspondence.
+- 🎨 **Comfortable reading** — responsive editors, light/dark themes, focus indicators, reduced-motion styling, and translation/cancellation shortcuts.
+
+## Architecture
+
+The UI coordinates asynchronous provider adapters. Dedicated Web Workers handle language ranking, text chunking, extractive summarization, and NLLB inference. Browser-provided AI APIs run through asynchronous main-window adapters.
+
+```mermaid
+flowchart TD
+    User[Text input or TXT / MD / SRT file] --> UI[Two-editor interface]
+    UI --> Coordinator[Translation coordinator]
+    Coordinator --> Detect[Advisory language detection]
+    Detect --> Worker[Web Workers]
+    Detect --> NativeDetect[Browser Language Detector when available]
+    Coordinator --> Auto{Auto provider selection}
+    Auto -->|Model ready| NLLB[NLLB-200 via Transformers.js]
+    Auto -->|Otherwise, pack available| Browser[Browser Translator API]
+    Auto -->|Otherwise| API[MyMemory online API]
+    NLLB --> Worker
+    Worker --> Runtime[WebGPU or WASM]
+    API --> Chunks[Worker-generated UTF-8 bounded chunks]
+    Coordinator --> Output[Translation, provider and progress]
+    Output --> Storage[IndexedDB history and checkpoints]
+    UI --> Tools[Speech, summaries and word exploration]
+    Tools --> Dictionary[English Free Dictionary API]
+    Cache[Browser Cache API and service worker] -.-> UI
+    Cache -.-> NLLB
 ```
 
-`npm run typecheck` checks TypeScript; `npm run build` produces `dist`; `npm run preview` serves that build. GitHub Pages uses `/CodeAlpha_LanguageTranslator/` as the project base path. See [TEST_REPORT.md](TEST_REPORT.md) for executed checks and any blockers.
+**Auto keeps translation independent of model downloading.** Online requests use chunks of at most 450 UTF-8 bytes, retaining structural separators. Matching completed chunks can be restored on resume; stale request results are ignored.
 
-## Features and architecture
+## Tech stack
 
-The application is organized around a semantic two-editor interface and provider adapters. A dedicated worker handles on-device neural inference and text processing; browser-provided AI uses asynchronous window APIs where available. Translation progress and the engine used are shown to the user. Model files are downloaded from their upstream host rather than committed to the repository.
+| Layer | Implementation |
+| --- | --- |
+| Interface | Semantic HTML, CSS, TypeScript 5.9; no UI framework |
+| Development and bundling | Vite 8.4.2 |
+| Neural inference | Transformers.js 3.8.1, ONNX runtime, WebGPU/WASM |
+| Model | Xenova/nllb-200-distilled-600M, q8; pinned revision in `src/languages.ts` |
+| Language detection | franc-all 7.2.0; optional browser Language Detector |
+| Translation services | MyMemory; optional browser Translator |
+| Text tools | Web Speech API, Free Dictionary API, extractive summary worker; optional browser Summarizer |
+| Persistence and caching | IndexedDB, Cache API, service worker |
+| Typography | Self-hosted Newsreader and Manrope font assets |
+| Verification tooling | Playwright, axe-core, Lighthouse |
+| Deployment | Static GitHub Pages workflow |
 
-The neural provider is [Transformers.js](https://huggingface.co/docs/transformers.js/) with [Xenova/nllb-200-distilled-600M](https://huggingface.co/Xenova/nllb-200-distilled-600M), with WebGPU attempted where compatible and WASM fallback. Auto uses a ready model, otherwise a ready browser Translator, otherwise keyless [MyMemory](https://mymemory.translated.net/doc/spec.php) while NLLB loads independently. MyMemory receives 450-byte chunks with paragraph/subtitle separators retained; provider quota still limits full documents. Cancel model download and Retry model control loading separately from translation.
+## Project structure
 
-Live translate is on by default and waits 600 ms after typing; edits abort previous requests. Long inputs show an explicitly labelled preview of the first paragraph (up to 600 codepoints); Translate processes the complete text. Uncertain detection uses the best available guess and leaves the source selector editable. Errors provide Retry translation. Cancel and Resume retain provider-specific completed chunks in IndexedDB when storage is available.
+```text
+codealpha_tasks_1/
+├── .github/workflows/pages.yml  # GitHub Pages deployment
+├── src/
+│   ├── main.ts                 # Interface, events and text tools
+│   ├── translation.ts          # Provider coordination and cancellation
+│   ├── worker.ts               # Inference, detection, chunking and summaries
+│   ├── languages.ts            # Language mappings and pinned model revision
+│   ├── style.css               # Layout, themes and responsive styling
+│   └── vite-env.d.ts           # Vite type declarations
+├── public/
+│   ├── sw.js                   # Same-origin app asset caching
+│   ├── Newsreader-LICENSE.txt
+│   └── Manrope-LICENSE.txt
+├── tests/
+│   ├── app.spec.ts             # Interface and tool scenarios
+│   ├── bug-fix.spec.ts         # Translation regression scenarios
+│   └── playwright.config.ts
+├── scripts/
+│   ├── benchmark.mjs           # Neural benchmark
+│   └── reproduce-bug.mjs       # Translation diagnostics
+├── artifacts/                  # Screenshots, recordings and evidence
+├── index.html
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+├── vite.config.ts
+├── TEST_REPORT.md
+└── README.md
+```
 
-Word definitions use the English [Free Dictionary API](https://dictionaryapi.dev/); empty entries, missing examples or synonyms, and unsupported languages are normal outcomes. Speech uses voices supplied by the browser/operating system, so language and offline voice coverage vary. Extractive summaries select existing sentences rather than inventing new text. No tone control is claimed.
+## Installation
 
-## Limits and privacy
+Use **Node.js 24**, matching the repository's deployment workflow, and npm.
 
-- NLLB is a research model under [CC-BY-NC-4.0](https://huggingface.co/facebook/nllb-200-distilled-600M). Its training inputs were at most 512 tokens; chunking does not provide full document context or guarantee idioms, names, numbers or formatting.
-- The q8 model export is approximately 895 MB before runtime/tokenizer assets. First load, storage needs and inference can be impractical on low-memory devices. Browser caches may be evicted.
-- “No app word cap” does not mean unlimited RAM, time, disk or provider quota. A real 20,000-word run requires separate measured evidence.
-- On-device text processing stays on the device; network translation and dictionary lookups send text/words to their respective services. Avoid entering sensitive text into an online provider.
-- Optional browser AI, reliable detection for short/mixed text, voices, dictionary coverage and offline readiness are not universal. Unsupported states must remain visible.
-- Context overlap and exact sentence alignment are not guaranteed. See the test report for the implemented behavior and unresolved requirements.
+```bash
+git clone https://github.com/raufjafarov/codealpha_tasks_1.git
+cd codealpha_tasks_1
+npm ci
+npm run dev -- --host 127.0.0.1
+```
 
-## Verification and demo
+Open the HTTP URL printed by Vite, including the configured `/CodeAlpha_LanguageTranslator/` base path. Serve the application over HTTP rather than opening `index.html` with `file://`.
 
-[TEST_REPORT.md](TEST_REPORT.md) maps checks to the internship requirements and distinguishes passed, limited and unverified checks. [DEMO_SCRIPT.md](DEMO_SCRIPT.md) contains a short demonstration outline; [LINKEDIN_CAPTION.md](LINKEDIN_CAPTION.md) is a draft for the author to post. No LinkedIn post or internship submission is automated.
+> The repository was renamed, but `vite.config.ts` currently retains `/CodeAlpha_LanguageTranslator/` as its asset base. Hosting beneath the new repository path requires a corresponding deployment/base-path configuration change; this README does not change that configuration.
 
-Screenshots and recordings are generated from a working application during verification; absent artifacts are not evidence of success. The actual CodeAlpha PDF was not available during planning, so the compliance mapping uses the supplied requirements transcription.
+On PowerShell, use `npm.cmd` if execution policy prevents running `npm.ps1`.
 
-## Third-party acknowledgements
+## Usage
 
-NLLB model: Meta/Xenova, CC-BY-NC-4.0. Transformers.js, browser AI APIs and API services retain their own licenses/terms. Font choices are Newsreader and Manrope from the Google Fonts OFL collection; font license files accompany the self-hosted assets in public/. No model weights are included in this repository.
+1. **Choose your languages.** Select a source or Auto-detect, then a target. Uncertain detection shows its guess; you can change the source without losing your text.
+2. **Enter your text.** Type, paste, or import a supported file. Live translate starts after typing stops. For long text, press **Translate** to process everything beyond the preview.
+3. **Choose an engine when needed.** Leave **Auto** selected for fallback behavior, or explicitly select on-device, MyMemory, or browser translation.
+4. **Manage work in progress.** Watch provider/progress feedback, cancel a request, resume matching completed chunks, or retry a visible error. Model download controls operate separately.
+5. **Use the result.** Copy it, download it, listen with an available voice, inspect segment pairs, or explore an English word. Summarization is available in the text tools.
 
-## Published app and evidence
+| Shortcut | Action |
+| --- | --- |
+| Ctrl / Cmd + Enter | Translate |
+| Escape | Cancel an active translation |
 
-[Live translator](https://raufjafarov.github.io/CodeAlpha_LanguageTranslator/) · [Source repository](https://github.com/raufjafarov/CodeAlpha_LanguageTranslator)
+For a production build and local preview:
 
-![Desktop workbench](artifacts/desktop.png)
+```bash
+npm run build
+npm run preview -- --host 127.0.0.1
+```
 
-![Mobile workbench](artifacts/mobile.png)
+These are usage instructions; see [TEST_REPORT.md](TEST_REPORT.md) for the checks already recorded in the repository, including real-provider evidence and fixture-based adapter tests.
 
-Implemented extras include TXT/MD/SRT import (Markdown handled as plain text), copy, TXT download, IndexedDB history and job checkpoints, keyboard shortcuts, light/dark themes, and paginated chunk correspondence. The summary fallback uses sparse word-frequency sentence ranking, not a full TextRank graph. Context overlap is disabled to avoid unverified output deduplication. Dictionary coverage is English only.
+## Limits, privacy and attribution
 
-Run `npm test` for browser checks, `npm run record:demo` for the recording scenario, and `npm run audit:a11y` for Lighthouse with the preview server running. Install Chromium first with `npx playwright install chromium`. Tests distinguish fixture behavior from real provider checks; the long-input editing test alone does not prove a 20,000-word translation.
+- **Translation is experimental.** Names, idioms, formatting, and document-wide meaning require review. Segment correspondence is not exact word alignment.
+- **Local inference is resource-intensive.** The q8 model is approximately 895 MB before tokenizer/runtime assets. Downloads, speed, and memory use depend on the device. Cache persistence and full neural offline readiness are not guaranteed.
+- **Online fallback sends text to MyMemory.** Provider quotas and language-pair availability apply. Dictionary queries are sent to the Free Dictionary API; browser/system speech may require a network connection depending on the voice.
+- **Browser capabilities vary.** Native AI APIs, speech voices, and reliable detection of short or mixed-language text are not universally available. Dictionary coverage here is English only.
+- **Local history is browser-managed.** History/checkpoint storage can fail or be cleared; use Clear history to remove stored records in the application.
+- **Model and font terms apply.** NLLB is an experimental noncommercial model under CC-BY-NC-4.0. Newsreader and Manrope license notices are included in `public/`. Model weights are not committed to this repository.
 
-For the real neural benchmark, run `npm run dev -- --host 127.0.0.1 --port 5175` in one terminal, then `npm run test:long` in another. It downloads the pinned model and runs actual WASM/WebGPU inference; allow substantial time, disk and RAM. `APP_URL` overrides the development-server address. A diagnostic `MODEL_LOCAL=1` mode expects exact pinned files under `artifacts/model/` and streams them locally; its results must be labelled as local transport rather than proof of a successful browser CDN download. The report discloses repeated-segment memoization and missing memory measurements.
+[Verification report](TEST_REPORT.md) · [Demo outline](DEMO_SCRIPT.md) · [Real API recording](artifacts/demo.webm)
 
-[Real API demo recording](artifacts/demo.webm) · [Word explorer screenshot](artifacts/dictionary.png) · [Lighthouse report](artifacts/lighthouse.report.html)
+---
+
+Part of the CodeAlpha AI Internship (Task 1) by Rauf Jafarov
