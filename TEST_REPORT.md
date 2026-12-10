@@ -64,3 +64,71 @@ Final regression after source/segmentation/checkpoint-version and bottom-sheet s
 ## Published release verification
 
 Source/evidence commit `c3542a3` deployed successfully in [Pages run 48586090761](https://github.com/raufjafarov/CodeAlpha_LanguageTranslator/actions/runs/48586090761). Final HTTP smoke returned 200 for HTML, latest `index-mI6uBQyr.js` with v2 checkpoint key, and service worker. Final documentation/state commit changes no application assets.
+
+## Bug fix
+
+2026-12-10, baseline `c3e373e`. Existing layout/features and pinned dependencies/model revision retained. The following evidence supersedes the earlier short-text-only fallback and uncertain-detection behavior.
+
+### Reproduction
+
+Served the production build at `http://127.0.0.1:4174/CodeAlpha_LanguageTranslator/`, driven by installed Playwright Chromium. [Baseline logs](artifacts/bug-reproduction.json) include console, worker messages/errors and request/failed-request listeners. No page/worker exception or failed request was observed during the baseline probes. Initial execution failed because the sandbox used a different browser path and denied HTTP; using the installed browser path and network-enabled execution resolved the test infrastructure failures.
+
+| Input | Exact stopping point / evidence |
+| --- | --- |
+| `train`, auto source, Turkish, local engine | Worker `detected` with `code:null, uncertain:true`; status `Detection uncertain. Choose the source language.`; empty output, no model/API request. The handler calls finish and returns here. |
+| 8-word sentence | Detection resolves English, then real NLLB download events; `No WebGPU adapter; using WASM.`; empty output during the five-second probe. |
+| Exactly 2,000 words | Same load stage; tokenizer and encoder/decoder byte events, empty output during the probe. This proves loading began, not that initialization completed or failed. |
+| Typing each input, waiting 900 ms | `Ready. Select a source language or use automatic detection.`; no translation request. The original input listener only updated word count. |
+
+### Likely cause checks
+
+| Check requested | Confirmed / ruled out with evidence |
+| --- | --- |
+| (a) Download/initialization, URL, CORS, WebGPU/WASM, cache | URL includes the pinned model revision; real tokenizer and ONNX loaded/total events establish that downloading and CORS worked in this probe. No WebGPU adapter; WASM loading attempted. Full initialization/cache reuse was not reached in the five-second window. Recreating the worker discarded in-memory model readiness. Cache persistence remains device/storage-dependent. |
+| (b) Detection / not-ready engine guard | Confirmed: uncertain detection terminated the word job. Local mode had no fallback; Auto only fell back after error or a 90-second no-progress timer, leaving loading on the critical translation path. |
+| (c) Click / input / debounce wiring | Click was wired and emitted detection/load. Live translation was absent: no debounce or translation call in the input listener. |
+| (d) Base path / file protocol | Ruled out for reproduction: HTTP project path loaded the hashed module worker and delivered detection/load messages. Production Vite base stays unchanged. |
+| (e) MyMemory request, byte limit, language mapping | No API call was made before the detection return; the original function rejected entire inputs over 500 bytes. The suspected `en-Latn|tr-Latn` rejection is **ruled out**: both it and `en|tr` returned HTTP200/responseStatus200, `tren`. `en|zh-CN` also succeeded. [Real probes](artifacts/bug-real-api.json). Explicit API codes now avoid relying on script-qualified aliases. |
+
+### Fix
+
+`src/translation.ts` separates model loading from requests. Auto uses a ready NLLB worker, an available browser Translator pack, then MyMemory; background model failure cannot block online translation. Native browser AI stays in async window adapters. Worker errors, unreadable messages, timeouts, HTTP/quota/network/empty-result errors all reject visibly; the UI offers Retry translation.
+
+Detection is advisory: browser ranking when already available, otherwise worker ranking, otherwise a script/English guess marked uncertain. The source selector remains Auto until manually changed; text is preserved. Live translate defaults on, debounces 600 ms, aborts replaced work and ignores stale results. For long input it explicitly previews only the first paragraph/up to 600 codepoints; Translate always uses the full input.
+
+Model callbacks display real loaded/total MB and percentage for reported files; unknown totals say so. Cancel model download terminates that worker while fallback remains usable. Retry model reuses completed browser-cache files when available; partial downloads may restart. Fresh-worker WASM retry avoids a rejected WebGPU session. A ready model is retained between translations. Cancelling inference invalidates only its own worker, so stale cleanup cannot cancel the replacement request.
+
+Online chunking runs in a worker, bounds requests to 450 UTF-8 bytes, preserves codepoints, whitespace, paragraph breaks, SRT cue numbers and timestamps, and memoizes exact repeated segments within a job. Checkpoints include request/engine version and provider; Resume only reuses chunks from the matching provider. The original design is retained; Translate hover contrast is repaired.
+
+### Language code mapping checks
+
+| UI locale | NLLB | API / browser code |
+| --- | --- | --- |
+| en-Latn | eng_Latn | en |
+| az-Latn | azj_Latn | az |
+| tr-Latn | tur_Latn | tr |
+| ru-Cyrl | rus_Cyrl | ru |
+| es-Latn | spa_Latn | es |
+| fr-Latn | fra_Latn | fr |
+| de-Latn | deu_Latn | de |
+| ar-Arab | arb_Arab | ar |
+| zh-Hans / zh-Hant | zho_Hans / zho_Hant | zh-CN / zh-TW |
+| ja-Jpan | jpn_Jpan | ja |
+
+The ten requested mappings are asserted against outgoing request URLs; the real service probes separately establish en/tr/zh-CN execution. Other picker entries use their mapped base ISO code; an unsupported provider pair produces an explicit service error. Broad translation quality or all 202 online pairs are not certified.
+
+### Test evidence
+
+Final run: **28/28 passed in 43.0 seconds**, zero skipped/flaky/failed. [Machine-readable evidence](artifacts/bug-test-results.json) includes individual results and source SHA256 hashes. TypeScript and production build pass. The full suite includes axe (zero violations), narrow viewport, prior tools/offline shell tests, and the new bug-fix scenarios in `tests/bug-fix.spec.ts`.
+
+| Proof | Evidence |
+| --- | --- |
+| Real short word, sentence, 2,000-word translation with model host blocked | No translation response fixtures; `train` → `tren`; completed sentence and repeated 2,000-word input; [responses](artifacts/bug-real-api.json), [word](artifacts/bug-real-api.png), [sentence](artifacts/bug-real-sentence.png), [long](artifacts/bug-real-2000-words.png). |
+| Deterministic click cases | Separate short/sentence/2,000-word response-fixture tests; complete source chunk reconstruction equals original input; no request >450 bytes. Screenshots named `bug-fixture-*` are test fixtures, not demos. |
+| Live / uncertain / fallback / retry | Debounce timing, previous fetch cancellation, stale-result exclusion, toggle off, explicit long preview/full button, uncertain detection/manual override, real worker model-host network abort and API failure/retry. |
+| Cancel / Resume | Actual chunking and IndexedDB checkpoint test reuses completed online segments exactly once; delayed cancelled result ignored. [Resumed fixture](artifacts/bug-fixture-resumed.png). |
+| Model / browser lifecycle | Labelled worker/browser API fixtures verify loaded MB/%, separate download cancel/retry, fresh WASM worker, ready-model priority, browser-provider priority and rapid local edit cancellation. These are adapter checks, not proof of native model inference. |
+| Worker module failure | Actual module URL aborted; visible worker error and Retry; unblocking the module makes retry succeed. |
+| Unicode / SRT | Multibyte text and emoji remain whole; paragraphs, cue numbers and timestamps unchanged in an identity-response fixture. |
+
+No mock results are used in the real API screenshots or the demo recording. Full cold browser model download/offline neural cache, hardware WebGPU and native browser AI quality remain uncertified in this fix. MyMemory quota, network access and provider-pair support still apply; a repeated 2,000-word fixture is not a unique-document throughput guarantee.

@@ -5,6 +5,8 @@ import {codes, languages, MODEL, MODEL_REVISION} from './languages';
 export const SEGMENTATION_VERSION='sentence-intl-v2';
 const scope = self as unknown as DedicatedWorkerGlobalScope;
 env.backends.onnx.wasm!.numThreads = 1;
+env.allowLocalModels = false;
+env.useBrowserCache = true;
 let translator: any;
 let engine = '';
 const send = (id:string,type:string, data:Record<string,unknown>) => scope.postMessage({id,type,...data});
@@ -14,6 +16,21 @@ export function structuralParts(text:string): string[] {
   return text.split(/(\r?\n|^\d+\s*$|^\d{2}:\d{2}:\d{2}[,.]\d{3}\s*-->[^\r\n]*$)/m).filter(Boolean);
 }
 function immutable(s:string) { return /^\s*$/.test(s) || /^\d+\s*$/.test(s) || /^\d{2}:\d{2}:\d{2}[,.]\d{3}\s*-->/.test(s); }
+// Byte-bound online requests without splitting codepoints or losing structural separators.
+export function onlineParts(text:string):string[]{
+  const result:string[]=[];const encoder=new TextEncoder();
+  for(const part of structuralParts(text)){
+    if(immutable(part)){result.push(part);continue;}
+    let chunk='',bytes=0;
+    for(const word of part.match(/\s+|\S+/gu)||[]){
+      if(bytes+encoder.encode(word).length<=450){chunk+=word;bytes+=encoder.encode(word).length;continue;}
+      if(chunk){result.push(chunk);chunk='';bytes=0;}
+      for(const char of word){const size=encoder.encode(char).length;if(bytes+size>450){result.push(chunk);chunk='';bytes=0;}chunk+=char;bytes+=size;}
+    }
+    if(chunk)result.push(chunk);
+  }
+  return result;
+}
 export function sentences(text:string,locale='en'):string[]{
   if(!('Segmenter' in Intl))return [text]; // Token-bound fallback preserves decimals/abbreviations verbatim.
   const pieces=Array.from(new Intl.Segmenter(locale,{granularity:'sentence'}).segment(text),s=>s.segment);
@@ -65,6 +82,8 @@ function extract(text:string,length:string):string {
 }
 scope.onmessage=async ({data:m})=>{
   try {
+    if(m.type==='chunks'){send(m.id,'chunks',{parts:onlineParts(m.text)});return;}
+    if(m.type==='prepare'){await load(m.id,m.device==='wasm');send(m.id,'prepared',{engine});return;}
     if(m.type==='summary'){ send(m.id,'summary',{text:extract(m.text,m.length)}); return; }
     if(m.type==='detect'){
       const ranked=francAll(m.text,{only:[...new Set(codes.map(c=>c.split('_')[0]))]});

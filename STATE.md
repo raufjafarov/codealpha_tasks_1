@@ -1,12 +1,6 @@
 # Current state
-- Date: 2026-12-10 Asia/Baku; S11 publication and evidence complete, with listed limits.
-- S1 PASS: static scaffold, pinned dependencies, engines/build, OFL fonts and Pages base.
-- S2 PASS: responsive shell and desktop/mobile visual inspection; accessible semantics.
-- S3 PASS/LIMITED: real API/WASM inference and worker checkpoint replay; browser download/full cache unverified.
-- S4 IMPLEMENTED: 202 verified codes, searchable names/scripts, uncertain source detection; broad quality not certified.
-- S5 LIMITED: speech controls and missing-voice tests pass; audible native output unverified.
-- S6 PASS English: real dictionary CORS/demo, replacement/undo; other languages show no data.
-- S7 LIMITED: worker extraction passes; native generative/target-summary UI not fully certified.
+- Date: 2026-12-10 Asia/Baku; translation bug fix verified, awaiting authorized commit/push.
+- Prior S1–S9: shell/tools/a11y passed; full neural cache, native speech/summary remain uncertified.
 - S8 PASS/LIMITED: imports/export/copy/history/swap/shortcuts/cancel; offline shell/summary and resume fixture pass.
 - S8 limits: full neural offline reload/end-to-end resume/alignment fidelity not certified.
 - S9 automated PASS: axe zero, Lighthouse100; manual screen-reader certification not claimed.
@@ -21,4 +15,11 @@
 - Known limits: no context overlap, no universal voices/dictionaries, PDF unavailable, model Cache.put warnings.
 - Publication: broad stage rejected; reviewed allowlist accepted; valid network-enabled GitHub auth, Pages enabled.
 - Live verification: HTML, latest v2 app bundle and service worker HTTP200.
-- Next: none required for this release; retain uncertified gates above for follow-up.
+- ROOT CAUSE 1 (HTTP Playwright): train emits `detected code:null uncertain:true`, then `Detection uncertain. Choose the source language.`; output empty; no download/API request (artifacts/bug-reproduction.json).
+- ROOT CAUSE 2: all three typing probes stay `Ready. Select a source language or use automatic detection.`; input.oninput only updates count; no live scheduling exists.
+- ROOT CAUSE 3: local sentence/2,000-word jobs enter load; logs `No WebGPU adapter; using WASM.` and ONNX progress; local mode never invokes fallback, Auto waits for failure/90s stall.
+- Other confirmed gaps: API hard rejects total input >500 bytes; no chunking; no Worker.onerror handler (baseline src/main.ts). No worker crash was observed in reproduction.
+- Ruled out for symptom: HTTP base/worker path works (worker emits detected/load); model/CORS starts and reports bytes; cache completion and full model inference not certified here.
+- Reproduction checks: short word, 8-word sentence, exactly 2,000 words; no page/worker errors reported; initial sandbox HTTP/browser-path failures resolved using installed browser + network-enabled local preview.
+- FIX IMPLEMENTED: nonblocking Auto/advisory detection, 600ms live preview, aborts, visible retry, model MB/%/cancel, chunked online fallback, provider-specific resume and 10-code mapping checks; no dependencies added.
+- Verification: 28/28 PASS (43.0s), typecheck/build PASS; real word/sentence/2,000-word API success. en-Latn|tr-Latn AND en|tr HTTP200 rule out pair rejection. TEST_REPORT.md#bug-fix; next commit/push and remote verification.

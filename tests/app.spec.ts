@@ -1,6 +1,13 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+// These legacy tools tests opt out of automatic translation; live behavior has its own suite.
+test.beforeEach(async({page})=>{
+  await page.addInitScript(()=>document.addEventListener('DOMContentLoaded',()=>{
+    const live=document.getElementById('live') as HTMLInputElement|null;if(live)live.checked=false;
+  }));
+});
+
 test('readable shell and narrow viewport', async ({ page }) => {
   await page.goto('./');
   await expect(page.getByLabel('Source text', { exact: true })).toBeVisible();
@@ -73,7 +80,7 @@ test('API result, copy, download, swap and history', async ({ page, context }) =
   await expect(page.locator('#historyList button')).toHaveCount(0);
 });
 
-test('API quota and Unicode byte-limit errors stay visible', async ({ page }) => {
+test('API quota errors stay visible for short and Unicode chunked input', async ({ page }) => {
   await page.route('https://api.mymemory.translated.net/**', route => route.fulfill({ json: { responseStatus: 429, responseDetails: 'Daily quota reached' } }));
   await page.goto('./');
   await page.locator('#engine').selectOption('api');
@@ -82,7 +89,8 @@ test('API quota and Unicode byte-limit errors stay visible', async ({ page }) =>
   await expect(page.getByRole('status')).toContainText('Daily quota reached');
   await page.getByLabel('Source text', { exact: true }).fill('界'.repeat(170));
   await page.getByRole('button', { name: 'Translate', exact: true }).click();
-  await expect(page.getByRole('status')).toContainText('500 UTF-8 bytes');
+  await expect(page.getByRole('status')).toContainText('Daily quota reached');
+  await expect(page.locator('#retry')).toBeVisible();
 });
 
 test('summary is extractive and file import preserves Unicode', async ({ page }) => {
@@ -189,16 +197,17 @@ test('resume passes matching checkpoint to worker fixture',async({page})=>{
       terminate(){}
       postMessage(data:any){
         (globalThis as any).__resumeMessage=data;
-        setTimeout(()=>this.onmessage?.({data:{id:data.id,type:'done',engine:'Worker fixture',text:Object.values(data.completed||{}).join('')+'rest'}}),0);
+        setTimeout(()=>this.onmessage?.({data:{id:data.id,type:data.type==='prepare'?'prepared':'done',engine:'NLLB Worker fixture',text:Object.values(data.completed||{}).join('')+'rest'}}),0);
       }
     }
     Object.defineProperty(globalThis,'Worker',{value:WorkerFixture});
   });
   await page.goto('./');
+  await page.locator('#engine').selectOption('local');
   await page.locator('#input').fill('Hello world.');
   await page.evaluate(async()=>{
     const db=await new Promise<IDBDatabase>((resolve,reject)=>{const r=indexedDB.open('parallel-pages',1);r.onupgradeneeded=()=>r.result.createObjectStore('records');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
-    await new Promise<void>((resolve,reject)=>{const tx=db.transaction('records','readwrite');tx.objectStore('records').put({key:JSON.stringify(['Hello world.','eng_Latn','spa_Latn','nllb-q8-261c31d-sentence-intl-v2']),completed:{0:'saved '}},'checkpoint');tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);});
+    await new Promise<void>((resolve,reject)=>{const tx=db.transaction('records','readwrite');tx.objectStore('records').put({key:JSON.stringify(['Hello world.','eng_Latn','spa_Latn','fallback-v3','local']),completed:{0:'saved '},provider:'NLLB'},'checkpoint');tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);});
     db.close();
   });
   await page.getByRole('button',{name:'Resume',exact:true}).click();

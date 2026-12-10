@@ -1,0 +1,232 @@
+{
+  "url": "http://127.0.0.1:4174/CodeAlpha_LanguageTranslator/",
+  "status": "MyMemory · online translation",
+  "output": "tren",
+  "probes": [
+    {
+      "langpair": "en-Latn|tr-Latn",
+      "http": 200,
+      "body": {
+        "responseData": {
+          "translatedText": "tren",
+          "match": 1
+        },
+        "quotaFinished": false,
+        "mtLangSupported": null,
+        "responseDetails": "",
+        "responseStatus": 200,
+        "responderId": null,
+        "exception_code": null,
+        "matches": [
+          {
+            "id": "484537036",
+            "segment": "train",
+            "translation": "tren",
+            "source": "en-GB",
+            "target": "tr-TR",
+            "quality": "74",
+            "reference": null,
+            "usage-count": 2,
+            "subject": "All",
+            "created-by": "MateCat",
+            "last-updated-by": "MateCat",
+            "create-date": "2021-04-18 13:17:39",
+            "last-update-date": "2021-04-18 13:17:39",
+            "match": 1,
+            "penalty": 0
+          },
+          {
+            "id": "442967382",
+            "segment": "train",
+            "translation": "sürüm dizisi",
+            "source": "en-US",
+            "target": "tr-TR",
+            "quality": "0",
+            "reference": null,
+            "usage-count": 2,
+            "subject": "All",
+            "created-by": "MateCat",
+            "last-updated-by": "MateCat",
+            "create-date": "2019-05-08 00:14:45",
+            "last-update-date": "2019-05-08 00:14:45",
+            "match": 0.99,
+            "penalty": 0
+          },
+          {
+            "id": "554028996",
+            "segment": "Train",
+            "translation": "Tren",
+            "source": "en-GB",
+            "target": "tr-TR",
+            "quality": 74,
+            "reference": null,
+            "usage-count": 3,
+            "subject": "",
+            "created-by": "MateCat",
+            "last-updated-by": "MateCat",
+            "create-date": "2023-12-08 12:44:11",
+            "last-update-date": "2023-12-08 12:44:11",
+            "match": 0.98,
+            "penalty": 0
+          }
+        ]
+      }
+    },
+    {
+      "langpair": "en|tr",
+      "http": 200,
+      "body": {
+        "responseData": {
+          "translatedText": "tren",
+          "match": 1
+        },
+        "quotaFinished": false,
+        "mtLangSupported": null,
+        "responseDetails": "",
+        "responseStatus": 200,
+        "responderId": null,
+        "exception_code": null,
+        "matches": [
+          {
+            "id": "484537036",
+            "segment": "train",
+            "translation": "tren",
+            "source": "en-GB",
+            "target": "tr-TR",
+            "quality": "74",
+            "reference": null,
+            "usage-count": 2,
+            "subject": "All",
+            "created-by": "MateCat",
+            "last-updated-by": "MateCat",
+            "create-date": "2021-04-18 13:17:39",
+            "last-update-date": "2021-04-18 13:17:39",
+            "match": 1,
+            "penalty": 0
+          },
+          {
+            "id": "442967382",
+            "segment": "train",
+            "translation": "sürüm dizisi",
+            "source": "en-US",
+            "target": "tr-TR",
+            "quality": "0",
+            "reference": null,
+            "usage-count": 2,
+            "subject": "All",
+            "created-by": "MateCat",
+            "last-updated-by": "MateCat",
+            "create-date": "2019-05-08 00:14:45",
+            "last-update-date": "2019-05-08 00:14:45",
+            "match": 0.99,
+            "penalty": 0
+          },
+          {
+            "id": "554028996",
+            "segment": "Train",
+            "translation": "Tren",
+            "source": "en-GB",
+            "target": "tr-TR",
+            "quality": 74,
+            "reference": null,
+            "usage-count": 3,
+            "subject": "",
+            "created-by": "MateCat",
+            "last-updated-by": "MateCat",
+            "create-date": "2023-12-08 12:44:11",
+            "last-update-date": "2023-12-08 12:44:11",
+            "match": 0.98,
+            "penalty": 0
+          }
+        ]
+      }
+    },
+    {
+      "langpair": "en|zh-CN",
+      "http": 200,
+      "body": {
+        "responseData": {
+          "translatedText": "火车",
+          "match": 1
+        },
+        "quotaFinished": false,
+        "mtLangSupported": null,
+        "responseDetails": "",
+        "responseStatus": 200,
+        "responderId": null,
+        "exception_code": null,
+        "matches": [
+          {
+            "id": "505197816",
+            "segment": "train",
+            "translation": "火车",
+            "source": "en-GB",
+            "target": "zh-CN",
+            "quality": "74",
+            "reference": null,
+            "usage-count": 2,
+            "subject": "All",
+            "created-by": "MateCat",
+            "last-updated-by": "MateCat",
+            "create-date": "2021-06-22 10:33:44",
+            "last-update-date": "2021-06-22 10:33:44",
+            "match": 1,
+            "penalty": 0
+          },
+          {
+            "id": "163519590",
+            "segment": "train",
+            "translation": "火車 火车 [huo3 che1]",
+            "source": "en-GB",
+            "target": "zh-CN",
+            "quality": "0",
+            "reference": null,
+            "usage-count": 2,
+            "subject": "General",
+            "created-by": "marco",
+            "last-updated-by": "marco",
+            "create-date": "2009-07-01 09:26:46",
+            "last-update-date": "2009-07-01 09:26:46",
+            "match": 1,
+            "penalty": 0
+          },
+          {
+            "id": "617373115",
+            "segment": "train",
+            "translation": "火车",
+            "source": "en-US",
+            "target": "zh-CN",
+            "quality": 74,
+            "reference": null,
+            "usage-count": 4,
+            "subject": "",
+            "created-by": "MateCat",
+            "last-updated-by": "MateCat",
+            "create-date": "2024-09-26 04:57:24",
+            "last-update-date": "2024-09-26 04:57:24",
+            "match": 0.99,
+            "penalty": 0
+          }
+        ]
+      }
+    },
+    {
+      "langpair": "en|tr",
+      "http": 200,
+      "body": {
+        "case": "sentence",
+        "sourceWords": 10,
+        "output": "Tren her sabah istasyona zamanında gelir."
+      }
+    },
+    {
+      "langpair": "en|tr",
+      "http": 200,
+      "body": {
+        "case": "2000-words",
+        "sourceWords": 2000,
+        "output": "Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında varır. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir. Tren her sabah istasyona zamanında gelir."
+      }
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 # Agent rules
-- Phase 1 is planning only. Do not implement until the user sends `continue`.
+- Phase 1 planning gate is complete; explicit bug-fix requests authorize implementation.
 - Memory lives in AGENTS.md, PLAN.md, STATE.md; do not reread or summarize chat history.
 - At each later step read STATE.md and only relevant files/PLAN.md sections.
 - Orchestrator owns PLAN.md and STATE.md; delegate independent research/tests with bounded scope.
 - Follow S1–S11; working translation MVP before enhancements; no routine confirmation between steps.
 - Update STATE.md after every completed step, including failed checks and next action.
-- Keep this file <=40 lines, STATE.md <=30 lines; user updates 3–5 lines per step.
+- Keep AGENTS.md and STATE.md <=25 lines; user updates <=5 lines per step.
 - Verify library/API/model/browser facts before reliance; record source and date in PLAN.md.
 - Pin tested dependency versions and model revision; preserve lockfile and model/font licenses.
 - Static GitHub Pages app only: no backend, keys, signup, or required user configuration.
@@ -21,12 +21,4 @@
 - Ask only for unavoidable account authorization/Pages enablement after preparing reviewable work.
 - Never expose tokens; never commit models, node_modules, credentials or personal translation history.
 - Repository name must be CodeAlpha_LanguageTranslator; workspace directory need not change.
-# Commands
-- PowerShell: use `npm.cmd` / `npx.cmd` if execution policy blocks npm.ps1.
-- Inspect: `rg --files`; `git status --short`; `Get-Content STATE.md`.
-- S1: verify Node requirements, scaffold Vite + TypeScript; define scripts below (not present in Phase 1).
-- Dev: `npm.cmd run dev -- --host 127.0.0.1`.
-- Verify: `npm.cmd run typecheck`; `npm.cmd run build`; `npm.cmd test`.
-- Browser: `npm.cmd run test:e2e`; `npm.cmd run test:long`; `npm.cmd run audit:a11y`.
-- Demo: `npm.cmd run record:demo`; preview: `npm.cmd run preview -- --host 127.0.0.1`.
-- Remote/deploy: inspect `gh auth status`, remote and branch first; use structured bodies or --body-file.
+- Commands: npm.cmd/npx.cmd; run typecheck, build, test:e2e; preview over HTTP; inspect git branch/remote/auth before push.

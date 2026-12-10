@@ -1,0 +1,358 @@
+{
+  "date": "2026-12-10 Asia/Baku",
+  "stats": {
+    "startTime": "2026-12-10T16:34:02.527Z",
+    "duration": 43008.615000000005,
+    "expected": 28,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "typecheck": "passed",
+  "build": "passed",
+  "sourceSHA256": {
+    "src/main.ts": "6e107bfc78e622ac277142f8148932bd50ab2b5612d0e2a40fc105486cca1c52",
+    "src/translation.ts": "a4078461c9e1dc9fb331d0a52b84f02dcbcffb2f0be57ff0bfc793ae7e9d4511",
+    "src/worker.ts": "2bed9d3a1be1fb9d88466b70eb673cbffed435be0fad86f85d5b9c7a02c5b969",
+    "src/languages.ts": "c29882fdc6065f19a0e7aa1b7d6a0038594c89612274d93bdd890e760cb5e8cc",
+    "src/style.css": "6e663ec052c560264471e0190198adca1b1a42845ebc0646108a145847dc0dbf"
+  },
+  "tests": [
+    {
+      "file": "app.spec.ts",
+      "title": "readable shell and narrow viewport",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1222,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "app.spec.ts",
+      "title": "accessibility automated rules",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2655,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "app.spec.ts",
+      "title": "long input remains editable without truncation",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1378,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "app.spec.ts",
+      "title": "demo records real API translation and tools",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 3309,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "app.spec.ts",
+      "title": "API result, copy, download, swap and history",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1554,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "app.spec.ts",
+      "title": "API quota errors stay visible for short and Unicode chunked input",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1797,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "app.spec.ts",
+      "title": "summary is extractive and file import preserves Unicode",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1334,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "app.spec.ts",
+      "title": "dictionary replacement and undo use exact selection",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1420,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "app.spec.ts",
+      "title": "live API and dictionary CORS from app origin",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1769,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "app.spec.ts",
+      "title": "theme, search, speech missing voice and cancel shortcut",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 3140,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "app.spec.ts",
+      "title": "live Pages smoke",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 6852,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "app.spec.ts",
+      "title": "warm offline shell and extractive summary",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2955,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "app.spec.ts",
+      "title": "resume passes matching checkpoint to worker fixture",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1100,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "bug-fix.spec.ts",
+      "title": "click Translate: short word",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1422,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "bug-fix.spec.ts",
+      "title": "click Translate: sentence",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1672,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "bug-fix.spec.ts",
+      "title": "click Translate: 2000 words",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1952,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "bug-fix.spec.ts",
+      "title": "uncertain auto detection never blocks, manual override preserves input",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1538,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "bug-fix.spec.ts",
+      "title": "live debounce cancels previous fetch, toggle disables scheduling",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 5900,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "bug-fix.spec.ts",
+      "title": "long live preview is explicit; button processes every chunk",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2197,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "bug-fix.spec.ts",
+      "title": "model network failure falls back, errors offer retry",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1835,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "bug-fix.spec.ts",
+      "title": "Cancel and Resume skip completed online chunks and ignore late results",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 3793,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "bug-fix.spec.ts",
+      "title": "ten language mappings use API codes, never NLLB codes",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 4546,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "bug-fix.spec.ts",
+      "title": "Unicode and SRT chunks preserve codepoints, paragraphs and timestamps",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1370,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "bug-fix.spec.ts",
+      "title": "real API HTTP CORS and engine evidence (no response fixtures)",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 7633,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "bug-fix.spec.ts",
+      "title": "model progress, download cancel/retry, fresh WASM worker and ready preference",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1951,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "bug-fix.spec.ts",
+      "title": "available browser Translator is preferred to online fallback",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1804,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "bug-fix.spec.ts",
+      "title": "worker module failure is visible and recoverable",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1633,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "file": "bug-fix.spec.ts",
+      "title": "rapid local edits cancel inference without cancelling the replacement job",
+      "ok": true,
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2794,
+          "errors": []
+        }
+      ]
+    }
+  ]
+}

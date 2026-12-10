@@ -8,5 +8,7 @@ export const languages = codes.map(code => {
   const [iso,script] = code.split('_'); const tag = `${tags[iso] || iso}-${script}`;
   let name=common[iso] || iso, native=name;
   try { name = common[iso] || new Intl.DisplayNames(['en'],{type:'language'}).of(tag) || name; native = new Intl.DisplayNames([tag],{type:'language'}).of(tag) || name; } catch { /* preserve code when locale data is unavailable */ }
-  return {code,tag,name:`${name} (${script})`,native};
+  // Explicit provider code, separate from model IDs and script-qualified UI locales.
+  const api=code==='zho_Hant'?'zh-TW':code==='zho_Hans'?'zh-CN':(tags[iso]||iso);
+  return {code,tag,api,name:`${name} (${script})`,native};
 });
