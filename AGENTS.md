@@ -1,0 +1,32 @@
+# Agent rules
+- Phase 1 is planning only. Do not implement until the user sends `continue`.
+- Memory lives in AGENTS.md, PLAN.md, STATE.md; do not reread or summarize chat history.
+- At each later step read STATE.md and only relevant files/PLAN.md sections.
+- Orchestrator owns PLAN.md and STATE.md; delegate independent research/tests with bounded scope.
+- Follow S1–S11; working translation MVP before enhancements; no routine confirmation between steps.
+- Update STATE.md after every completed step, including failed checks and next action.
+- Keep this file <=40 lines, STATE.md <=30 lines; user updates 3–5 lines per step.
+- Verify library/API/model/browser facts before reliance; record source and date in PLAN.md.
+- Pin tested dependency versions and model revision; preserve lockfile and model/font licenses.
+- Static GitHub Pages app only: no backend, keys, signup, or required user configuration.
+- Never promise unlimited resources, perfect translation, universal detection/voices, or guaranteed offline storage.
+- Show real provider, download status, limitations and errors; never substitute mock results in demos.
+- Keep inference/chunking off UI thread; browser-only AI APIs use async main-window adapters.
+- Never silently truncate text, duplicate overlap, change subtitle timestamps, or lose paragraphs.
+- No tone setting without a verified tone-capable provider; no fake multilingual dictionary coverage.
+- Use accessible semantic controls, 44px targets, keyboard/focus support, reduced motion and both themes.
+- Follow the ten-line design concept and banned styles in PLAN.md.
+- Run step acceptance checks, fix and rerun failures; distinguish blocked from passed.
+- Do not post to LinkedIn or submit internship forms; prepare assets only.
+- Ask only for unavoidable account authorization/Pages enablement after preparing reviewable work.
+- Never expose tokens; never commit models, node_modules, credentials or personal translation history.
+- Repository name must be CodeAlpha_LanguageTranslator; workspace directory need not change.
+# Commands
+- PowerShell: use `npm.cmd` / `npx.cmd` if execution policy blocks npm.ps1.
+- Inspect: `rg --files`; `git status --short`; `Get-Content STATE.md`.
+- S1: verify Node requirements, scaffold Vite + TypeScript; define scripts below (not present in Phase 1).
+- Dev: `npm.cmd run dev -- --host 127.0.0.1`.
+- Verify: `npm.cmd run typecheck`; `npm.cmd run build`; `npm.cmd test`.
+- Browser: `npm.cmd run test:e2e`; `npm.cmd run test:long`; `npm.cmd run audit:a11y`.
+- Demo: `npm.cmd run record:demo`; preview: `npm.cmd run preview -- --host 127.0.0.1`.
+- Remote/deploy: inspect `gh auth status`, remote and branch first; use structured bodies or --body-file.

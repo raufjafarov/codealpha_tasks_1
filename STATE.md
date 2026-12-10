@@ -1,0 +1,18 @@
+# Current state
+- Date: 2026-12-10 Asia/Baku; implementation in progress.
+- S1 PASS: Vite/TS build, Node compatibility, pinned lockfile, Pages base, self-hosted OFL fonts.
+- S2 PASS automated shell: desktop/mobile screenshots; axe mismatch fixed, repeat scan passes.
+- S3 PARTIAL: NLLB worker/providers/progress/checkpoints; real model download currently stalls; API tests running.
+- S4 PARTIAL: 202 verified model codes, native/English/code search, franc detection; browser detector adapter added.
+- S5 PARTIAL: queued speech/rate/stop/voice error states; device audibility unverified.
+- S6 PARTIAL: English dictionary, synonyms/replacement/undo; live CORS tests running; other languages explicitly unavailable.
+- S7 PARTIAL: source/target extractive summaries; worker summary/detection pass; browser Summarizer absent.
+- S8 PARTIAL: imports/export/copy/history/swap/checkpoints/shortcuts/cache; paginated aligned chunk pairs added.
+- S9 IN PROGRESS: automated accessibility passes; Lighthouse/manual checks pending.
+- S10 IN PROGRESS: browser suite, real API probes and model evidence running.
+- S11 PREPARED: README/demo/caption/Pages workflow; remote publish blocked.
+- Dependency audit: zero vulnerabilities after sharp/tar overrides; build and typecheck pass.
+- Model pinned to revision 261c31d1a5732c67cdd16d80e8d6088507c7ccea.
+- Blocker: GitHub raufjafarov authentication invalid; no remote/push/Pages yet.
+- Open: no reliable context overlap; no universal dictionary/voices; PDF unavailable.
+- Next: finish runtime evidence, fix failures, update report and prepare local commit before login request.

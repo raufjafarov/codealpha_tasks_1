@@ -1,0 +1,41 @@
+# Parallel Pages · CodeAlpha Language Translator
+
+A static translation workbench for CodeAlpha AI Internship Task 1. It runs in the browser without an account, backend or API key. This is an experimental, noncommercial project: translation quality and supported hardware vary.
+
+## Run locally
+
+Use a Node version supported by the pinned Vite release, then run:
+
+```sh
+npm ci
+npm run dev
+```
+
+`npm run typecheck` checks TypeScript; `npm run build` produces `dist`; `npm run preview` serves that build. GitHub Pages uses `/CodeAlpha_LanguageTranslator/` as the project base path. See [TEST_REPORT.md](TEST_REPORT.md) for executed checks and any blockers.
+
+## Features and architecture
+
+The application is organized around a semantic two-editor interface and provider adapters. A dedicated worker handles on-device neural inference and text processing; browser-provided AI uses asynchronous window APIs where available. Translation progress and the engine used are shown to the user. Model files are downloaded from their upstream host rather than committed to the repository.
+
+The planned neural provider is [Transformers.js](https://huggingface.co/docs/transformers.js/) with [Xenova/nllb-200-distilled-600M](https://huggingface.co/Xenova/nllb-200-distilled-600M), with WebGPU attempted where compatible and WASM fallback. Browser Translator is an optional enhancement. [MyMemory](https://mymemory.translated.net/doc/spec.php) is the keyless external translation API used for eligible short text; online fallback sends the submitted text to that service. It is quota-limited and is never a substitute for unlimited document translation.
+
+Word definitions use the English [Free Dictionary API](https://dictionaryapi.dev/); empty entries, missing examples or synonyms, and unsupported languages are normal outcomes. Speech uses voices supplied by the browser/operating system, so language and offline voice coverage vary. Extractive summaries select existing sentences rather than inventing new text. No tone control is claimed.
+
+## Limits and privacy
+
+- NLLB is a research model under [CC-BY-NC-4.0](https://huggingface.co/facebook/nllb-200-distilled-600M). Its training inputs were at most 512 tokens; chunking does not provide full document context or guarantee idioms, names, numbers or formatting.
+- The q8 model export is approximately 895 MB before runtime/tokenizer assets. First load, storage needs and inference can be impractical on low-memory devices. Browser caches may be evicted.
+- “No app word cap” does not mean unlimited RAM, time, disk or provider quota. A real 20,000-word run requires separate measured evidence.
+- On-device text processing stays on the device; network translation and dictionary lookups send text/words to their respective services. Avoid entering sensitive text into an online provider.
+- Optional browser AI, reliable detection for short/mixed text, voices, dictionary coverage and offline readiness are not universal. Unsupported states must remain visible.
+- Context overlap and exact sentence alignment are not guaranteed. See the test report for the implemented behavior and unresolved requirements.
+
+## Verification and demo
+
+[TEST_REPORT.md](TEST_REPORT.md) maps checks to the internship requirements and distinguishes executed, pending and blocked work. [DEMO_SCRIPT.md](DEMO_SCRIPT.md) contains a short demonstration outline; [LINKEDIN_CAPTION.md](LINKEDIN_CAPTION.md) is a draft for the author to post. No LinkedIn post or internship submission is automated.
+
+Screenshots and recordings are generated from a working application during verification; absent artifacts are not evidence of success. The actual CodeAlpha PDF was not available during planning, so the compliance mapping uses the supplied requirements transcription.
+
+## Third-party acknowledgements
+
+NLLB model: Meta/Xenova, CC-BY-NC-4.0. Transformers.js, browser AI APIs and API services retain their own licenses/terms. Font choices are Newsreader and Manrope from the Google Fonts OFL collection; exact font license files must accompany any self-hosted font assets. No model weights are included in this repository.
