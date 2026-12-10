@@ -60,3 +60,7 @@ The neural benchmark drives the real worker directly; it does not establish end-
 Final neural segmentation: Intl.Segmenter with feature detection and conservative title/initial merging, version `sentence-intl-v2`; token ceiling 96. Decimal/title fixture `Dr. Smith paid 12.50 dollars. Next sentence!` passed; see artifacts/segmentation.json. Final benchmark errors array is empty.
 
 Final regression after source/segmentation/checkpoint-version and bottom-sheet styling: `npm test` exited 0, **13/13 passed in 26.4s**. A preceding run rejected the old v1 checkpoint fixture correctly; the fixture was updated to the versioned v2 contract and the complete suite reran successfully.
+
+## Published release verification
+
+Source/evidence commit `c3542a3` deployed successfully in [Pages run 48586090761](https://github.com/raufjafarov/CodeAlpha_LanguageTranslator/actions/runs/48586090761). Final HTTP smoke returned 200 for HTML, latest `index-mI6uBQyr.js` with v2 checkpoint key, and service worker. Final documentation/state commit changes no application assets.

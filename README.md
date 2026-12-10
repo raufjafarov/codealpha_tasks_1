@@ -32,7 +32,7 @@ Word definitions use the English [Free Dictionary API](https://dictionaryapi.dev
 
 ## Verification and demo
 
-[TEST_REPORT.md](TEST_REPORT.md) maps checks to the internship requirements and distinguishes executed, pending and blocked work. [DEMO_SCRIPT.md](DEMO_SCRIPT.md) contains a short demonstration outline; [LINKEDIN_CAPTION.md](LINKEDIN_CAPTION.md) is a draft for the author to post. No LinkedIn post or internship submission is automated.
+[TEST_REPORT.md](TEST_REPORT.md) maps checks to the internship requirements and distinguishes passed, limited and unverified checks. [DEMO_SCRIPT.md](DEMO_SCRIPT.md) contains a short demonstration outline; [LINKEDIN_CAPTION.md](LINKEDIN_CAPTION.md) is a draft for the author to post. No LinkedIn post or internship submission is automated.
 
 Screenshots and recordings are generated from a working application during verification; absent artifacts are not evidence of success. The actual CodeAlpha PDF was not available during planning, so the compliance mapping uses the supplied requirements transcription.
 

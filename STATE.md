@@ -1,5 +1,5 @@
 # Current state
-- Date: 2026-12-10 Asia/Baku; S11 final publication in progress.
+- Date: 2026-12-10 Asia/Baku; S11 publication and evidence complete, with listed limits.
 - S1 PASS: static scaffold, pinned dependencies, engines/build, OFL fonts and Pages base.
 - S2 PASS: responsive shell and desktop/mobile visual inspection; accessible semantics.
 - S3 PASS/LIMITED: real API/WASM inference and worker checkpoint replay; browser download/full cache unverified.
@@ -13,11 +13,12 @@
 - S10 REPORT COMPLETE: final13/13 UI tests26.4s; real repeated20,020word worker benchmark11.587s.
 - Benchmark: 182 paragraphs,2182 segments,2 inferred/1818 reused; exact checkpoint replay; local pinned transport.
 - Memory: post-run JS heap24.5MB only; total/peak WASM/GPU unavailable.
-- S11: repo/public Pages working; final reviewed evidence/source push next.
+- S11 PASS: source/evidence pushed; Pages run48586090761 succeeded for c3542a3.
 - Repo: https://github.com/raufjafarov/CodeAlpha_LanguageTranslator
 - Live: https://raufjafarov.github.io/CodeAlpha_LanguageTranslator/
 - Model: 261c31d1a5732c67cdd16d80e8d6088507c7ccea; sentence-intl-v2 checkpoints.
 - Audit: zero vulnerabilities; model weights/traces/caches excluded from publication.
 - Known limits: no context overlap, no universal voices/dictionaries, PDF unavailable, model Cache.put warnings.
 - Publication: broad stage rejected; reviewed allowlist accepted; valid network-enabled GitHub auth, Pages enabled.
-- Next: push final source/report/artifacts, verify final Pages workflow and remote HEAD, then stop.
+- Live verification: HTML, latest v2 app bundle and service worker HTTP200.
+- Next: none required for this release; retain uncertified gates above for follow-up.

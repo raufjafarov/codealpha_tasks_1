@@ -9,3 +9,5 @@ artifacts/test-results/
 artifacts/playwright-report/
 artifacts/*stall*.json
 artifacts/check-*.mjs
+artifacts/engine-short-wasm-pass.json
+artifacts/model-special-tokens.json
